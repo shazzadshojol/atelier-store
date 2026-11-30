@@ -1,8 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function ProductImage({ product, loading = 'eager', decorative = false }) {
   const [failedSource, setFailedSource] = useState(null)
   const unavailable = failedSource === product.image
+
+  useEffect(() => {
+    if (!unavailable) return undefined
+    const retryImage = () => setFailedSource(null)
+    window.addEventListener('online', retryImage)
+    return () => window.removeEventListener('online', retryImage)
+  }, [unavailable])
 
   if (unavailable) {
     return <div className="product-image-fallback" style={{ backgroundColor: product.color }} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : `${product.name}: image unavailable`} aria-hidden={decorative || undefined}><span aria-hidden="true">✳</span><span>{product.name}</span></div>
