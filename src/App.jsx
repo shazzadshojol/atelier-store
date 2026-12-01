@@ -89,14 +89,15 @@ function App() {
     if (removedItem) undoButton.current?.focus()
   }, [removedItem])
   const [cartOpen, setCartOpen] = useState(false)
-  const [bagMessage, setBagMessage] = useState('')
+  const [bagMessage, setBagMessage] = useState(null)
   const bagMessageTimer = useRef(null)
+  const bagMessageSequence = useRef(0)
   useEffect(() => () => clearTimeout(bagMessageTimer.current), [])
   const addToBag = (item) => {
     setCart((current) => [...current, item])
-    setBagMessage(`${item.name} added to your bag.`)
+    setBagMessage({ id: ++bagMessageSequence.current, text: `${item.name} added to your bag.` })
     clearTimeout(bagMessageTimer.current)
-    bagMessageTimer.current = setTimeout(() => setBagMessage(''), 3500)
+    bagMessageTimer.current = setTimeout(() => setBagMessage(null), 3500)
   }
   const bagDialog = useRef(null)
   useEffect(() => {
@@ -162,7 +163,7 @@ function App() {
     <a className="skip-link" href="#main-content">Skip to content</a>
     <div className="announcement">Thoughtfully chosen for everyday living <span>✦</span> Discover the collection</div>
     <header className="header"><a className="brand" href="#main-content">ATELIER<span>.</span></a><nav aria-label="Main navigation"><a href="#collection">Shop</a><a href="#story">Our story</a><a href="#newsletter">Journal</a></nav><button className="bag" onClick={() => setCartOpen(true)} aria-label={`Open bag, ${cart.length} ${cart.length === 1 ? 'item' : 'items'}`}>Bag <span>{cart.length}</span></button></header>
-    <div className="bag-feedback" role="status" aria-live="polite" aria-atomic="true">{bagMessage && <span>{bagMessage}</span>}</div>
+    <div className="bag-feedback" role="status" aria-live="polite" aria-atomic="true">{bagMessage && <span key={bagMessage.id}>{bagMessage.text}</span>}</div>
     <main id="main-content" tabIndex={-1}><section className="hero"><div className="hero-copy"><p className="eyebrow">THE ART OF EVERYDAY</p><h1>Objects for a<br/><em>life well lived.</em></h1><p>Beautifully considered essentials, made for the moments that make a home.</p><a className="button" href="#collection">Explore the collection <span>↗</span></a><div className="hero-note"><span>01 / 04</span><span>CURATED WITH CARE</span></div></div><div className="hero-image" role="img" aria-label="A warm, thoughtfully styled living space"><div className="image-caption">MADE TO BE KEPT <span>↘</span></div></div></section>
     <section className="values"><div><span>✳</span><p>Considered design<small>Made to live with</small></p></div><div><span>◇</span><p>Everyday quality<small>Thoughtful details</small></p></div><div><span>↗</span><p>Timeless pieces<small>For years to come</small></p></div></section>
     <section className="collection" id="collection"><div className="section-head"><div><p className="eyebrow">A LITTLE SOMETHING SPECIAL</p><h2>Find your everyday.</h2></div><p>Useful things, beautiful details.<br/>A collection made for living.</p></div><div className="filters" aria-label="Product categories">{categories.map((item) => <button key={item} className={category === item ? 'active' : ''} onClick={() => setCategory(item)} aria-pressed={category === item}>{item} ({item === 'All' ? matchingProducts.length : matchingProducts.filter((product) => product.category === item).length})</button>)}</div><div className="catalog-tools"><label>Search products<input ref={searchInput} type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Find an item" /></label><label>Sort by<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name-asc">Name: A to Z</option><option value="name-desc">Name: Z to A</option></select></label><label>Price range<select value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)}><option value="all">Any price</option><option value="25">Up to $25</option><option value="40">Up to $40</option><option value="50">Up to $50</option></select></label><button ref={savedFilter} className="saved-filter" aria-pressed={showSaved} onClick={() => setShowSaved((current) => !current)}>Saved ({savedIds.length})</button></div><div className="catalog-summary"><p className="result-count" aria-live="polite">{visible.length} {visible.length === 1 ? 'item' : 'items'}</p>{hasActiveFilters && <button className="clear-filters" onClick={clearFilters}>Clear filters</button>}</div>{visible.length === 0 && <div className="empty-results"><p>{showSaved && savedIds.length === 0 ? 'You have no saved items yet. Select the heart on an item to save it here.' : 'No items match your selection. Try a different search, category, or price range.'}</p><button className="clear-filters" onClick={clearFilters}>View all items</button></div>}<div className="products">{visible.map((product) => <ProductCard key={product.id} product={product} saved={savedIds.includes(product.id)} onToggleSaved={toggleSavedFromCard} onAddToBag={addToBag} onOpenDetails={openProduct} />)}</div></section>
