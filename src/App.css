@@ -31,3 +31,5 @@ dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;max-width:100%;max-height
 .bag-feedback{position:fixed;right:24px;bottom:24px;z-index:5;max-width:calc(100vw - 48px);pointer-events:none}.bag-feedback span{display:block;background:#2b3b30;color:#fff;padding:14px 18px;font-size:13px;box-shadow:0 8px 24px #0002}@media(max-width:480px){.bag-feedback{right:16px;bottom:16px;max-width:calc(100vw - 32px)}}
 
 .product-image .product-image-trigger{inset:0;width:100%;height:100%;padding:0;background:transparent}.product-image .product-image-trigger:focus-visible{outline:3px solid #526c57;outline-offset:-3px}
+
+.bag-feedback:has(span){display:flex;align-items:center;background:#2b3b30;box-shadow:0 8px 24px #0002;pointer-events:auto}.bag-feedback span{box-shadow:none}.bag-feedback button{border:0;background:transparent;color:#fff;margin-right:16px;padding:8px 0;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
