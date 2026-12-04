@@ -1,7 +1,7 @@
 import ProductImage from './ProductImage'
 
 export default function ProductCard({ product, saved, onToggleSaved, onAddToBag, onOpenDetails }) {
-  const savedLabel = saved ? `Remove ${product.name} from saved items` : `Save ${product.name} to saved items`
+  const savedLabel = `Save ${product.name} for later`
 
   return (
     <article className="product">
