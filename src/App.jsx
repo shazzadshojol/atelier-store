@@ -16,7 +16,7 @@ function App() {
   const [savedIds, setSavedIds] = useState(() => {
     try {
       const saved = JSON.parse(localStorage.getItem('atelier-saved') || '[]')
-      return Array.isArray(saved) ? saved.filter((id) => products.some((product) => product.id === id)) : []
+      return Array.isArray(saved) ? [...new Set(saved.filter((id) => products.some((product) => product.id === id)))] : []
     } catch { return [] }
   })
   useEffect(() => {
