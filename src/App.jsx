@@ -46,17 +46,21 @@ function App() {
     const syncSavedState = (event) => {
       try {
         if (event.storageArea !== localStorage) return
-        if (event.key === 'atelier-bag' || event.key === null) {
+      } catch {
+        return
+      }
+      if (event.key === 'atelier-bag' || event.key === null) {
+        try {
           // Read the current value: a newer change may have arrived since this event was queued.
           const ids = JSON.parse(localStorage.getItem('atelier-bag') || '[]')
           if (Array.isArray(ids)) setCart(ids.map((id) => products.find((product) => product.id === id)).filter(Boolean))
-        }
-        if (event.key === 'atelier-saved' || event.key === null) {
+        } catch { /* Keep the current bag if its stored value is unavailable. */ }
+      }
+      if (event.key === 'atelier-saved' || event.key === null) {
+        try {
           const ids = JSON.parse(localStorage.getItem('atelier-saved') || '[]')
           if (Array.isArray(ids)) setSavedIds([...new Set(ids.filter((id) => products.some((product) => product.id === id)))])
-        }
-      } catch {
-        // Ignore malformed values and retain the current view.
+        } catch { /* Keep the current saved list if its stored value is unavailable. */ }
       }
     }
     window.addEventListener('storage', syncSavedState)
