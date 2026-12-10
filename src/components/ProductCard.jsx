@@ -12,7 +12,7 @@ export default function ProductCard({ product, saved, onToggleSaved, onAddToBag,
         <button className="save-product" onClick={() => onToggleSaved(product.id)} aria-label={savedLabel} aria-pressed={saved}>
           {saved ? '♥' : '♡'}
         </button>
-        <button onClick={() => onAddToBag(product)} aria-label={`Add ${product.name} to bag`}>+</button>
+        <button className="add-product" onClick={() => onAddToBag(product)} aria-label={`Add ${product.name} to bag`}>Add to bag <span aria-hidden="true">+</span></button>
       </div>
       <div className="product-info">
         <div>
