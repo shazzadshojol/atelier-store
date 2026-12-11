@@ -37,3 +37,5 @@ dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;max-width:100%;max-height
 .bag-feedback:has(span){display:flex;align-items:center;background:#2b3b30;box-shadow:0 8px 24px #0002;pointer-events:auto}.bag-feedback span{box-shadow:none}.bag-feedback button{border:0;background:transparent;color:#fff;margin-right:16px;padding:8px 0;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 
 .empty-bag a{display:table}
+
+.bag-notice-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}.drawer .bag-notice-actions button:last-child{font-size:18px;line-height:1;text-decoration:none}
