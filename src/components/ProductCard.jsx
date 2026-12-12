@@ -1,4 +1,5 @@
 import ProductImage from './ProductImage'
+import { formatPrice } from '../utils/currency'
 
 export default function ProductCard({ product, saved, onToggleSaved, onAddToBag, onOpenDetails }) {
   const savedLabel = `Save ${product.name} for later`
@@ -19,7 +20,7 @@ export default function ProductCard({ product, saved, onToggleSaved, onAddToBag,
           <small>{product.category}</small>
           <h3><button className="product-detail-trigger" onClick={() => onOpenDetails(product)}>{product.name}</button></h3>
         </div>
-        <span>${product.price}</span>
+        <span>{formatPrice(product.price)}</span>
       </div>
     </article>
   )
