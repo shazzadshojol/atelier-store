@@ -94,6 +94,12 @@ function App() {
     if (removedItem) undoButton.current?.focus()
   }, [removedItem])
   const [cartOpen, setCartOpen] = useState(false)
+  useEffect(() => {
+    document.title = selectedProduct
+      ? `${selectedProduct.name} | Atelier`
+      : cartOpen ? 'Your bag | Atelier' : 'Atelier | Objects for everyday living'
+    return () => { document.title = 'Atelier | Objects for everyday living' }
+  }, [selectedProduct, cartOpen])
   const bagButton = useRef(null)
   const [bagMessage, setBagMessage] = useState(null)
   const bagMessageTimer = useRef(null)
