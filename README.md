@@ -13,3 +13,5 @@ React, Vite, and CSS.
 ## Catalog
 
 Product data lives in `src/data/catalog.js`. Categories are derived from that catalog so the filter stays in sync with the available products.
+
+Each product has a stable numeric ID, name, category, description, USD price, background color, and image URL. Keep IDs unchanged when editing products: saved items and bag contents reference them in browser storage. Prices should have at most two decimal places. If an image is missing or cannot load, the storefront displays a product placeholder.
