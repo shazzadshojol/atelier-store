@@ -39,3 +39,6 @@ dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;max-width:100%;max-height
 .empty-bag a{display:table}
 
 .bag-notice-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}.drawer .bag-notice-actions button:last-child{font-size:18px;line-height:1;text-decoration:none}
+
+@media(prefers-reduced-motion:reduce){.product:hover img{transform:none}}
+@media(forced-colors:active){.product-image .save-product,.product-image .add-product{border:1px solid ButtonText}.filters button.active,.saved-filter[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:2px}}
