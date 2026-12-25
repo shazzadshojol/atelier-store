@@ -42,3 +42,6 @@ dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;max-width:100%;max-height
 
 @media(prefers-reduced-motion:reduce){.product:hover img{transform:none}}
 @media(forced-colors:active){.product-image .save-product,.product-image .add-product{border:1px solid ButtonText}.filters button.active,.saved-filter[aria-pressed="true"]{outline:2px solid Highlight;outline-offset:2px}}
+
+@media(pointer:coarse){.drawer .quantity-controls button,.detail-quantity .quantity-controls button{width:44px;height:44px}.drawer .bag-item-total button{min-height:44px}.drawer-head button,.product-dialog-close{min-width:44px;min-height:44px}}
+@media(max-width:400px){.drawer .bag-items li{flex-wrap:wrap}.bag-item-total{width:100%;flex-direction:row;justify-content:space-between;align-items:center}}
