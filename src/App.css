@@ -47,3 +47,5 @@ dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;max-width:100%;max-height
 @media(max-width:400px){.drawer .bag-items li{flex-wrap:wrap}.bag-item-total{width:100%;flex-direction:row;justify-content:space-between;align-items:center}}
 
 .empty-results .clear-search{margin-right:22px}
+
+.product-info .product-in-bag{display:block;color:#526c57;margin-top:4px;font-weight:600}.bag span{width:auto;min-width:25px;padding:0 6px}
